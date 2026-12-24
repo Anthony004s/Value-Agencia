@@ -1,0 +1,23 @@
+img{height:auto}.orbit img,.cmp img{height:auto}.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-right:8px}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.eyebrow{color:var(--o);font-weight:700;margin:0 0 12px}
+#premio{background:linear-gradient(115deg,#020d22 55%,#3a1608);padding-block:120px}#premio h2{font-size:clamp(2.4rem,5.5vw,4.6rem);line-height:1.05}
+.dores{list-style:none;padding:0}.dores li{border-bottom:1px solid #ffffff22;margin:0}.dores button{display:flex;gap:18px;width:100%;text-align:left;background:none;border:0;border-radius:0;font-weight:500;font-size:17px;margin:0;padding:18px 6px}.dores i{font-style:normal;color:var(--o)}.dores [aria-pressed=true]{background:linear-gradient(90deg,#ff4b0b40,#0000);box-shadow:inset 3px 0 var(--o);font-weight:700}
+.fim{font-size:18px}.ben{border-left:3px solid var(--o);padding-left:12px}
+.nums{display:flex;justify-content:center;flex-wrap:wrap;gap:60px;margin-top:26px}.nums s{display:block;color:#8c9dbd}.nums b{font-size:clamp(2.6rem,7vw,4.6rem);color:var(--o);line-height:1.1}
+.jor{max-width:900px;margin:40px auto;text-align:left}.jor ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}.jor li{margin:0}.jor button{width:100%;background:none;border:0;border-top:3px solid #ffffff30;border-radius:0;transform:none}.jor button.on{border-color:var(--o);color:var(--o)}.stage{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.stage img{width:100%;border-radius:14px;animation:in .5s}
+.resp{display:grid;grid-template-columns:1fr 1fr;gap:60px}.resp>div{border-top:4px solid var(--n)}.resp>div:first-child{border-color:var(--o)}#limites .check li{list-style:"—  "}.cond{border-top:1px solid #061f4633;padding-top:18px;max-width:none}
+#pm{font-size:12px;padding:6px 12px;margin:0;background:none}
+body.present{overflow:hidden}.present header,.present footer{display:none}.present main>section{display:none}.present main>section.cur{display:grid;align-content:safe center;position:fixed;inset:0;overflow:auto;background-color:var(--n);min-height:0;padding-block:40px 80px;animation:in .4s}.present main>section.light.cur{background:#fff}.present main>section.cur:not(.two){grid-template-columns:minmax(0,1fr)}
+#pc{position:fixed;right:16px;bottom:14px;z-index:20;background:#020d22ee;border-radius:40px;padding:4px 12px;display:flex;gap:8px;align-items:center;font-size:13px}#pc[hidden]{display:none}#pc button{padding:5px 14px;margin:0}
+@media(max-width:850px){.stage,.resp{grid-template-columns:minmax(0,1fr);gap:24px}.jor ol{grid-template-columns:1fr 1fr}}
+
+header img,footer img{width:auto;height:34px}
+
+.eco{position:relative;height:460px;width:100%;max-width:560px;justify-self:center;isolation:isolate;background:radial-gradient(circle at 50% 50%,#ff4b0b38,#ff4b0b0d 22%,transparent 42%)}
+.eco .ring{position:absolute;z-index:-1;left:50%;top:50%;translate:-50% -50%;border:1px solid #ffffff17;border-radius:50%;width:66%;aspect-ratio:1}.eco .r2{width:88%;border-color:#ff4b0b24;border-style:dashed}
+.eco .core-mark{position:absolute;left:28%;width:44%;height:auto;top:50%;margin-top:-14%}
+.eco .nt{position:absolute;display:flex;align-items:center;gap:10px;width:47%;max-width:208px;padding:10px 12px;background:linear-gradient(140deg,#123368f2,#08214af2);border:1px solid #ffffff26;border-radius:12px;box-shadow:0 16px 36px #0006}
+.eco .nt img{width:32px;height:32px;border-radius:8px;flex:none}.eco .nt p{margin:0;color:#fff;line-height:1.35;min-width:0}.eco .nt b{display:block;font-size:13px}.eco .nt small{display:block;font-size:11px;color:#9fb0d0}
+.eco .n1{left:0;top:6%}.eco .n2{right:0;top:14%}.eco .n3{left:0;bottom:15%}.eco .gr{right:0;bottom:6%;border-color:#ff4b0b80}.eco .gr svg{flex:1;min-width:0;height:28px;fill:none;stroke:var(--o);stroke-width:2.5}
+.eco-note{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:11px;color:#8c9dbd}
+@media(max-width:850px){.eco{height:380px}.eco .nt{gap:7px;padding:8px}.eco .nt b{font-size:12px}.eco .nt img{width:28px;height:28px}}
