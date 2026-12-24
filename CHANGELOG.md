@@ -17,3 +17,8 @@
 - `og:image` precisa da URL final absoluta para aparecer na prévia do WhatsApp.
 - Painel do Analytics é ilustrativo (sem captura real nem logotipo próprio).
 - Foto institucional identificada como ilustrativa.
+
+## Atualização — anúncios reais
+- Substituição da galeria de camisetas por seis anúncios fornecidos pelo usuário.
+- Substituição das imagens demonstrativas do AI Studio por foto e anúncio do tênis 1540, com título e dimensões ajustados.
+- Imagens do Funko Pop, Analytics, Hero, WhatsApp e demais seções preservados.
