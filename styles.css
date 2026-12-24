@@ -61,11 +61,11 @@ mark{background:var(--o);color:#fff;font-weight:800;text-transform:uppercase;pad
 #analytics{background:linear-gradient(180deg,#061f46,#020d22 55%,#061f46)}
 .va{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}.va>*{min-width:0}
 .va-brand{display:flex;align-items:center;gap:12px;font-size:22px;margin-bottom:28px}.va-brand img{width:44px}.va-brand b{color:var(--o)}.va-cta{margin-top:18px;padding:17px 32px;font-size:15px;box-shadow:0 12px 40px #ff4b0b66}
-.va-shot{background:linear-gradient(160deg,#102f63,#07183a);border:1px solid #ffffff24;border-radius:20px;padding:26px;box-shadow:0 40px 90px #0009,0 0 80px #ff4b0b1f}
-.va u{text-decoration:none}.va-head{display:flex;justify-content:space-between;font-size:12px;color:#9fb0d0;border-bottom:1px solid #ffffff18;padding-bottom:12px;margin-bottom:18px}
-.va-main{color:#9fb0d0;font-size:13px}.va-main strong{display:block;color:#fff;font-size:clamp(2.2rem,4.5vw,3.3rem);line-height:1.2}.va-row{display:flex;gap:40px;margin:8px 0 18px;font-size:12px;color:#9fb0d0}.va-row b{display:block;color:#fff;font-size:19px}
-.va-chart{width:100%;fill:none}.va-chart .g{stroke:#ffffff14}.va-chart .l{stroke:var(--o);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;animation:draw 3.5s ease both;animation-timeline:view();animation-range:entry 20% cover 45%}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.va-ai{display:flex;align-items:center;gap:12px;background:#ffffff0f;border:1px solid #ff4b0b66;border-radius:14px;padding:12px 14px;margin-top:16px;font-size:12px;color:#c5d0e5}.va-ai i{font-style:normal;color:var(--o);font-size:22px}.va-ai div{flex:1}.va-ai b{display:block;color:#fff}.va-ai span{display:flex;gap:4px}.va-ai span u{width:6px;height:6px;border-radius:50%;background:var(--o);animation:blink 1.4s infinite}.va-ai u:nth-child(2){animation-delay:.2s}.va-ai u:nth-child(3){animation-delay:.4s}@keyframes blink{50%{opacity:.2}}
-.va-shot figcaption{font-size:11px;color:#8c9dbd;text-align:right;margin-top:12px}
+
+
+
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes blink{50%{opacity:.2}}
+
 .va-feats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:64px;border-top:1px solid #ffffff1f;padding-top:36px}.va-feats li{margin:0;font-size:13px;color:#aebbd6}.va-feats b{display:block;color:#fff;font-size:15px;margin:8px 0 2px}.va-feats svg{width:28px;height:28px;fill:none;stroke:var(--o);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:850px){.va{grid-template-columns:minmax(0,1fr);gap:36px}.va-shot{padding:18px}.va-feats{grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}.va-cta{display:block;text-align:center}}
+@media(max-width:850px){.va{grid-template-columns:minmax(0,1fr);gap:36px}.va-feats{grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}.va-cta{display:block;text-align:center}}

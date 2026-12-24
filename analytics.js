@@ -1,0 +1,3 @@
+(()=>{const box=document.querySelector('.vx'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const run=()=>{box.classList.add('go');if(calm)return;box.querySelectorAll('[data-c]').forEach(e=>{const n=+e.dataset.c,d=+e.dataset.d||0,t0=performance.now(),f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1500));e.innerHTML=(n*(1-(1-k)**3)).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/,\d+$/,'<s class="ct">$&</s>');k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)})};
+if(calm)return run();const o=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){o.disconnect();run()}},{threshold:.2});o.observe(box)})();
