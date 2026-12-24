@@ -1,0 +1,1 @@
+module.exports=(req,res)=>{res.setHeader('Cache-Control','no-store');if(req.method!=='GET')return res.status(405).end();const {SUPABASE_URL,SUPABASE_ANON_KEY}=process.env;if(!SUPABASE_URL||!SUPABASE_ANON_KEY)return res.status(503).json({error:'Configuração pendente'});return res.json({url:SUPABASE_URL,key:SUPABASE_ANON_KEY})};
