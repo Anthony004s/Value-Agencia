@@ -39,17 +39,61 @@ function dialog(cls){const d=el('dialog','rx-dlg '+cls),x=el('button','rx-x','Fe
  d.addEventListener('keydown',e=>e.stopPropagation());d.addEventListener('close',()=>{if(!document.querySelector('.rx-dlg[open]'))document.documentElement.classList.remove('rx-lock')});
  return{d,body,open(){d.showModal();d.scrollTop=0;document.documentElement.classList.add('rx-lock')}}}
 const info=dialog('rx-info'),view=dialog('rx-view');
-function report(n){let z=1;view.body.innerHTML=`<div class="rx-tools"><button type="button" data-z="-1" aria-label="Reduzir">−</button><button type="button" data-z="1" aria-label="Ampliar">+</button><a href="assets/resultados/case-${n}.webp" target="_blank" rel="noopener">Abrir imagem</a></div><div class="rx-scroll" tabindex="0"><img src="assets/resultados/case-${n}.webp" alt="Relatório de resultados do case ${n}, com os painéis da Shopee"></div>`;
- view.body.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{z=Math.max(1,Math.min(4,z+.5*b.dataset.z));view.body.querySelector('img').style.width=z*100+'%'});view.open()}
+function report(n){
+ const src=`assets/resultados/case-${n}.webp`;
+ view.body.innerHTML=`<h3 class="rx-report-title" id="rx-report-title">Relatório de resultados · Case 0${n}</h3><div class="rx-tools"><button type="button" data-z="-1" aria-label="Reduzir imagem">−</button><output class="rx-zoom" aria-live="polite">—</output><button type="button" data-z="1" aria-label="Ampliar imagem">+</button><button type="button" data-mode="fit">Ajustar</button><button type="button" data-mode="native">100%</button><a href="${src}" target="_blank" rel="noopener">Abrir original ↗</a><button type="button" class="rx-data-toggle" aria-pressed="false">Dados em texto</button></div><p class="rx-resolution" aria-live="polite">Carregando imagem original…</p><div class="rx-scroll" tabindex="0" aria-label="Imagem original, área com rolagem"><img alt="Relatório de resultados do case ${n}, com os painéis da Shopee" decoding="async"></div><div class="rx-report-data" hidden><h4>Histórico mensal</h4>${historyTable(cases[n-1])}</div>`;
+ view.d.setAttribute('aria-labelledby','rx-report-title');
+ const scroll=view.body.querySelector('.rx-scroll'),img=scroll.querySelector('img'),out=view.body.querySelector('.rx-zoom'),status=view.body.querySelector('.rx-resolution'),data=view.body.querySelector('.rx-report-data'),toggle=view.body.querySelector('.rx-data-toggle');
+ const zoomControls=[...view.body.querySelectorAll('[data-z],[data-mode]')];
+ let mode='fit',scale=1;
+ function render(next,anchor=true){
+  if(!img.naturalWidth||scroll.hidden)return;
+  const oldW=img.getBoundingClientRect().width,oldH=img.getBoundingClientRect().height;
+  const x=oldW>scroll.clientWidth?(scroll.scrollLeft+scroll.clientWidth/2)/oldW:.5;
+  const y=oldH?(scroll.scrollTop+scroll.clientHeight/2)/oldH:0;
+  scale=Math.max(.1,Math.min(4,next));
+  img.style.width=Math.max(1,Math.round(img.naturalWidth*scale))+'px';
+  out.textContent=Math.round(scale*100)+'%';
+  status.textContent=`${img.naturalWidth} × ${img.naturalHeight} px · ${scale>1?'Ampliação digital: não acrescenta resolução ao original.':'Resolução original preservada.'}`;
+  if(anchor){scroll.scrollLeft=x*img.offsetWidth-scroll.clientWidth/2;scroll.scrollTop=y*img.offsetHeight-scroll.clientHeight/2}
+  else{scroll.scrollLeft=0;scroll.scrollTop=0}
+  zoomControls.forEach(b=>{b.disabled=scroll.hidden||(b.dataset.z==='-1'&&scale<=.10001)||(b.dataset.z==='1'&&scale>=3.9999)});
+ }
+ const fit=()=>Math.min(1,scroll.clientWidth/img.naturalWidth);
+ zoomControls.forEach(b=>{b.disabled=true;b.onclick=()=>{
+  mode=b.dataset.mode||'manual';
+  if(mode==='fit')render(fit(),false);
+  else if(mode==='native')render(1);
+  else render(scale*(b.dataset.z==='1'?1.25:.8));
+ }});
+ toggle.onclick=()=>{
+  const reading=data.hidden;
+  data.hidden=!reading;scroll.hidden=reading;toggle.setAttribute('aria-pressed',String(reading));toggle.textContent=reading?'Ver imagem':'Dados em texto';
+  zoomControls.forEach(b=>b.disabled=reading||!img.naturalWidth);
+  out.hidden=reading;status.hidden=reading;
+  if(!reading&&img.naturalWidth)render(mode==='fit'?fit():scale,false);
+ };
+ img.addEventListener('load',()=>{if(view.d.open&&!scroll.hidden)render(fit(),false)},{once:true});
+ img.addEventListener('error',()=>{status.textContent='Não foi possível carregar a imagem. Consulte os dados em texto ou tente abrir o original.'},{once:true});
+ view.open();
+ const ro=new ResizeObserver(()=>{if(mode==='fit'&&img.naturalWidth&&!scroll.hidden)render(fit(),false)});
+ ro.observe(scroll);
+ view.d.addEventListener('close',()=>ro.disconnect(),{once:true});
+ img.src=src;
+}
+
 const btn=(t,cls,fn)=>{const b=el('button',cls,t);b.type='button';b.onclick=fn;return b};
+function historyTable(c){
+ const ads=c!==cases[3],head=['Mês','Faturamento','Pedidos'].concat(ads?['Investimento em Ads','ROAS']:['Ticket médio']);
+ const cells=r=>[r[0].replace('*',' (parcial)'),R(r[1]),br(r[2],0)].concat(ads?[r[3]==null?'Não informado':R(r[3]),r[4]==null?'Não informado':br(r[4])+'x']:[R(Math.round(r[1]/r[2]*100)/100)]);
+ return `<table><thead><tr>${head.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${c.d.map(r=>`<tr>${cells(r).map((v,i)=>`<td data-l="${head[i]}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="rx-hint">Parcial de dezembro: faturamento até 23/12${ads?' e Ads até 24/12. ROAS é o valor em vendas atribuído aos anúncios por real investido, não é margem de lucro':''}. Faturamento não é lucro.</p>`;
+}
 function detail(c,n){const B=info.body;B.innerHTML=`<small class="rx-k">Case 0${n} · ${c.k}</small><h3>${c.t}</h3><p class="rx-per">${c.p}</p><div class="rx-ind">${c.i.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
  const tabs=el('div','rx-tabs'),hold=el('div');const set=(k,b)=>{hold.replaceChildren(chart(c,k,true));tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
  [['Faturamento',1],['Pedidos',2]].forEach(([t,k])=>{const b=btn(t,'',()=>set(k,b));tabs.append(b)});B.append(tabs,hold);set(1,tabs.firstChild);
  B.insertAdjacentHTML('beforeend','<h4>Contexto estratégico</h4>'+c.x.map(t=>`<p>${t}</p>`).join(''));
  if(c.pil)B.insertAdjacentHTML('beforeend',`<div class="rx-pil">${c.pil.map(([t,l])=>`<div><h4>${t}</h4><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('<span aria-hidden="true">50<br>50</span>')}</div><p class="rx-msg">O crescimento sustentável acontece quando gestão e operação trabalham na mesma direção.</p><p class="rx-hint">50/50 representa responsabilidade compartilhada, não uma divisão medida dos resultados.</p>`);
- const ads=c!==cases[3],head=['Mês','Faturamento','Pedidos'].concat(ads?['Investimento em Ads','ROAS']:['Ticket médio']);
- const cells=r=>[r[0].replace('*',' (parcial)'),R(r[1]),br(r[2],0)].concat(ads?[r[3]==null?'Não informado':R(r[3]),r[4]==null?'Não informado':br(r[4])+'x']:[R(Math.round(r[1]/r[2]*100)/100)]);
- B.insertAdjacentHTML('beforeend',`<h4>Histórico mensal</h4><table><thead><tr>${head.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${c.d.map(r=>`<tr>${cells(r).map((v,i)=>`<td data-l="${head[i]}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="rx-hint">Parcial de dezembro: faturamento até 23/12${ads?' e Ads até 24/12. ROAS é o valor em vendas atribuído aos anúncios por real investido, não é margem de lucro':''}. Faturamento não é lucro.</p>`);
+ B.insertAdjacentHTML('beforeend','<h4>Histórico mensal</h4>'+historyTable(c));
  B.append(btn('Visualizar relatório de resultados','btn',()=>report(n)));info.open()}
 const grid=document.querySelector('.rx-grid');
 cases.forEach((c,i)=>{const a=el('article','rx-card'+(i===3?' alt':''),`<small class="rx-k">Case 0${i+1} · ${c.k}</small><h3>${c.t}</h3><div class="rx-num"><div><b>${c.v}</b><span>${c.vl}</span></div><div><b class="up">${c.g}</b><span>${c.gl}</span></div></div><p class="rx-per">${c.p}</p>`);

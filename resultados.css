@@ -8,7 +8,23 @@ html.rx-lock{overflow:hidden}.rx-dlg{margin:auto;width:min(940px,calc(100% - 20p
 .rx-ind{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.rx-ind div{border-left:3px solid var(--o);padding:4px 12px}.rx-ind span{display:block;font-size:12px;color:#aebbd6}.rx-ind b{font-size:1.25rem}.rx-tabs{display:flex;gap:8px;margin-bottom:14px}.rx-tabs button{background:none;padding:8px 16px}.rx-tabs button[aria-pressed=true]{background:var(--o)}.rx-dlg .rx-read{min-height:1.7em;text-align:center;font-weight:700;color:#fff;max-width:none}
 .rx-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:11px}.rx-leg span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px;background:var(--o)}.rx-leg span:last-child:before{display:none}
 .rx-dlg table{width:100%;font-size:12px;white-space:normal}.rx-dlg th{color:#aebbd6}.rx-pil{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-top:24px}.rx-pil>div{border:1px solid #ffffff26;border-radius:14px;padding:4px 16px}.rx-pil h4{margin-top:12px}.rx-pil>span{width:70px;height:70px;border:2px solid var(--o);border-radius:50%;display:grid;place-content:center;text-align:center;font-weight:800;line-height:1.1}.rx-msg{font-size:1.1rem;font-weight:700;text-align:center;margin-inline:auto!important}
-.rx-view{width:min(1180px,calc(100% - 12px));height:94vh;height:94dvh;padding:10px}.rx-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.rx-tools button{padding:8px 18px;margin:0}.rx-tools a{color:#fff;font-size:13px}.rx-scroll{clear:both;overflow:auto;height:calc(94vh - 90px);height:calc(94dvh - 90px);background:#fff;border-radius:8px}.rx-scroll img{display:block;width:100%;max-width:none;height:auto}
+.rx-view{width:min(1240px,calc(100% - 16px));height:94vh;height:94dvh;max-height:94vh;max-height:94dvh;padding:14px}
+.rx-view[open]{display:flex;flex-direction:column;overflow:hidden}
+.rx-view>.rx-x{align-self:flex-end;position:static;float:none;flex:none;margin:0 0 6px;min-height:40px;transform:none}
+.rx-view>div{min-height:0;flex:1;display:flex;flex-direction:column}
+.rx-view .rx-report-title{font-size:1rem;line-height:1.3;margin:0 0 10px}
+.rx-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.rx-tools button{padding:8px 13px;margin:0;min-height:40px;transform:none}.rx-tools button:disabled{opacity:.45;cursor:default}
+.rx-tools a{color:#fff;font-size:13px;padding:8px 4px}.rx-tools .rx-data-toggle{background:transparent;border-color:#aebbd6}
+.rx-zoom{min-width:45px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.rx-resolution{font-size:11px;line-height:1.4;color:#aebbd6;margin:0 0 8px;max-width:none}
+.rx-scroll{flex:1;min-height:0;overflow:auto;background:#dce2eb;border-radius:8px;overscroll-behavior:contain}
+.rx-scroll img{display:block;width:auto;max-width:none;height:auto;margin:0 auto;image-rendering:auto}
+.rx-report-data{flex:1;min-height:0;overflow:auto;padding:8px 4px;overscroll-behavior:contain}
+.rx-view [hidden]{display:none!important}
+.rx-report-data h4{margin:0 0 12px}.rx-report-data table{font-size:14px}.rx-report-data .rx-hint{font-size:12px}
+@media(max-width:600px){.rx-view{padding:10px}.rx-view>.rx-x,.rx-tools button{min-height:44px}.rx-tools button{padding:7px 10px;font-size:12px}.rx-tools a{font-size:12px}.rx-resolution{font-size:10px}.rx-report-data table{font-size:13px}}
+
 @media(max-width:850px){.rx-grid{grid-template-columns:minmax(0,1fr)}.rx-ind{grid-template-columns:1fr}.rx-pil{grid-template-columns:1fr;justify-items:center}.rx-pil>div{width:100%}.rx-bars{gap:3px}.rx-bar small{font-size:9px}.rx-bar.gap{margin-left:14px}.rx-bar.gap:before{left:-14px}
 .rx-dlg thead{display:none}.rx-dlg table,.rx-dlg tbody,.rx-dlg tr,.rx-dlg td{display:block}.rx-dlg tr{border-bottom:2px solid #ffffff33;padding:6px 0}.rx-dlg td{display:flex;justify-content:space-between;gap:10px;border:0;padding:3px 0}.rx-dlg td:before{content:attr(data-l);color:#aebbd6}}
 @media(prefers-reduced-motion:reduce){.rx-card:not(.go) .rx-bar i{transform:none}}
