@@ -25,3 +25,6 @@
 
 ## Resultados reais
 - Nova seção antes do contato (resultados.js, resultados.css, assets/resultados/). Nome da cliente ocultado no relatório 4.
+
+## Demonstração do AI Studio
+- Quatro telas próprias (studio.js, studio.css); código antigo removido de v3.js e v3.css.

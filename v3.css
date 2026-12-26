@@ -4,12 +4,12 @@ img{height:auto}.orbit img,.cmp img{height:auto}.ic{width:19px;height:19px;fill:
 .dores{list-style:none;padding:0}.dores li{border-bottom:1px solid #ffffff22;margin:0}.dores button{display:flex;gap:18px;width:100%;text-align:left;background:none;border:0;border-radius:0;font-weight:500;font-size:17px;margin:0;padding:18px 6px}.dores i{font-style:normal;color:var(--o)}.dores [aria-pressed=true]{background:linear-gradient(90deg,#ff4b0b40,#0000);box-shadow:inset 3px 0 var(--o);font-weight:700}
 .fim{font-size:18px}.ben{border-left:3px solid var(--o);padding-left:12px}
 .nums{display:flex;justify-content:center;flex-wrap:wrap;gap:60px;margin-top:26px}.nums s{display:block;color:#8c9dbd}.nums b{font-size:clamp(2.6rem,7vw,4.6rem);color:var(--o);line-height:1.1}
-.jor{max-width:900px;margin:40px auto;text-align:left}.jor ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}.jor li{margin:0}.jor button{width:100%;background:none;border:0;border-top:3px solid #ffffff30;border-radius:0;transform:none}.jor button.on{border-color:var(--o);color:var(--o)}.stage{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.stage img{width:100%;border-radius:14px;animation:in .5s}
+
 .resp{display:grid;grid-template-columns:1fr 1fr;gap:60px}.resp>div{border-top:4px solid var(--n)}.resp>div:first-child{border-color:var(--o)}#limites .check li{list-style:"—  "}.cond{border-top:1px solid #061f4633;padding-top:18px;max-width:none}
 #pm{font-size:12px;padding:6px 12px;margin:0;background:none}
 body.present{overflow:hidden}.present header,.present footer{display:none}.present main>section{display:none}.present main>section.cur{display:grid;align-content:safe center;position:fixed;inset:0;overflow:auto;background-color:var(--n);min-height:0;padding-block:40px 80px;animation:in .4s}.present main>section.light.cur{background:#fff}.present main>section.cur:not(.two){grid-template-columns:minmax(0,1fr)}
 #pc{position:fixed;right:16px;bottom:14px;z-index:20;background:#020d22ee;border-radius:40px;padding:4px 12px;display:flex;gap:8px;align-items:center;font-size:13px}#pc[hidden]{display:none}#pc button{padding:5px 14px;margin:0}
-@media(max-width:850px){.stage,.resp{grid-template-columns:minmax(0,1fr);gap:24px}.jor ol{grid-template-columns:1fr 1fr}}
+@media(max-width:850px){.resp{grid-template-columns:minmax(0,1fr);gap:24px}}
 
 header img,footer img{width:auto;height:34px}
 

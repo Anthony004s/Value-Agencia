@@ -2,8 +2,6 @@
 const track=(event,label)=>{(window.dataLayer=window.dataLayer||[]).push({event,label})};
 document.addEventListener('click',e=>{const a=e.target.closest('a.btn,.zap a');if(a)track(/wa\.me/.test(a.href)?'whatsapp_click':/valueanalytics/.test(a.href)?'analytics_click':'cta_click',a.textContent.trim())});
 const d=all('.dores button');d.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');const n=d.filter(x=>x.getAttribute('aria-pressed')=='true').length;q('#dn').textContent=n?`Você marcou ${n} de ${d.length}. Uma gestão especializada ajuda a organizar essas frentes.`:'Toque nas situações que você reconhece.'});
-const T=['<h3>Ponto de partida</h3><p>Uma simples foto do produto.</p>','<h3>Imagem profissional</h3><p>Foto mais limpa, nítida e pronta para anúncio.</p>','<h3>Tênis esportivo 1540 — Preto e Branco</h3><p>Título otimizado para busca e performance.</p>','<h3>Descrição estratégica</h3><p>Texto comercial pensado para conversão, completando o anúncio.</p>'];
-const st=all('.jor button');st.forEach((b,i)=>b.onclick=()=>{st.forEach(x=>x.classList.toggle('on',x==b));q('#ji').src=`assets/${i?'otimizado':'original'}.webp`;q('#jt').innerHTML=T[i]});st[0].click();
 const S=all('main>section'),pc=q('#pc');let k=0,on=false;
 const show=i=>{k=Math.max(0,Math.min(S.length-1,i));S.forEach((s,n)=>s.classList.toggle('cur',n==k));S[k].scrollTop=0;all('.cur>*').forEach(e=>e.classList.remove('rv'));pc.querySelector('span').textContent=`${k+1} / ${S.length}`;q('#bar').style.width=100*(k+1)/S.length+'%'};
 const exit=()=>{if(!on)return;on=false;document.body.classList.remove('present');pc.hidden=true;if(document.fullscreenElement)document.exitFullscreen();S[k].scrollIntoView()};
