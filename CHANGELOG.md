@@ -28,3 +28,8 @@
 
 ## Demonstração do AI Studio
 - Quatro telas próprias (studio.js, studio.css); código antigo removido de v3.js e v3.css.
+
+## V4.7 — resultados com prints reais
+- Seção de resultados refeita com 40 prints originais em assets/resultados/case-01 a case-04.
+- Nova ordem dos cases, linha do tempo, Faturamento/Ads, deslize e visualizador com zoom.
+- Removidos os relatórios compostos case-1.webp a case-4.webp e os gráficos recriados.
