@@ -22,3 +22,6 @@
 - Substituição da galeria de camisetas por seis anúncios fornecidos pelo usuário.
 - Substituição das imagens demonstrativas do AI Studio por foto e anúncio do tênis 1540, com título e dimensões ajustados.
 - Imagens do Funko Pop, Analytics, Hero, WhatsApp e demais seções preservados.
+
+## Resultados reais
+- Nova seção antes do contato (resultados.js, resultados.css, assets/resultados/). Nome da cliente ocultado no relatório 4.
