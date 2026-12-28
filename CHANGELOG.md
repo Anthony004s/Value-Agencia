@@ -37,3 +37,7 @@
 ## V4.8 — novo Case 01
 - Case 01 substituído por "Crescimento consistente" (abr–set/2026), com 9 capturas originais.
 - Removidos imagens, textos e estilos exclusivos do case anterior.
+
+## V4.9 — Central de Resultados Multimarketplace
+- Seletor Shopee Ads / Mercado Livre / TikTok Shop com tema próprio.
+- 4 cases do Mercado Livre (20 capturas); TikTok Shop em estado de espera.
