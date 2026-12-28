@@ -13,7 +13,6 @@
 .rx .rx-shot{display:block;width:100%;background:none;border:0;border-radius:8px;padding:0;margin:0;cursor:zoom-in}.rx-shot img{display:block;width:100%;height:auto;margin:auto}
 .rx-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:13px}.rx .rx-nav button{margin:0;padding:8px 18px;min-height:44px}.rx .rx-nav button:disabled{opacity:.35}
 .rx-cap{border-top:1px solid #ffffff26;margin-top:14px;padding-top:6px}.rx-cap h4{margin-top:8px}.rx-cap p{max-width:80ch}.rx-facts{font-weight:700;color:#fff!important}.rx .rx-hint{font-size:12px;color:#aebbd6}
-.rx-pil{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-top:20px}.rx-pil>div{border:1px solid #ffffff26;border-radius:14px;padding:12px 18px}.rx-pil ul{padding-left:18px;font-size:14px}.rx-pil>span{font-weight:800;border:2px solid var(--o);border-radius:50%;width:74px;height:74px;display:grid;place-content:center}
 .rx-msg{font-size:1.15rem;font-weight:700;margin-top:18px}.rx-obs{font-size:12px!important;max-width:none!important;margin-top:28px}.rx-cta{text-align:center;margin-top:56px}.rx-cta p{margin-inline:auto}
 html.rx-lock{overflow:hidden}.rx-dlg{margin:auto;width:min(940px,calc(100% - 20px));max-height:92vh;max-height:92dvh;overflow:auto;background:#061f46;color:#fff;border:1px solid #ffffff33;border-radius:18px;padding:18px;overscroll-behavior:contain}.rx-dlg::backdrop{background:#010916d9}.rx-x{position:sticky;top:0;float:right;z-index:2;padding:9px 14px;margin:0 0 8px 8px}.rx-dlg h3{margin-top:4px}.rx-dlg h4{margin:26px 0 6px}
 .rx-view{width:min(1240px,calc(100% - 16px));height:94vh;height:94dvh;max-height:94vh;max-height:94dvh;padding:14px}
@@ -29,5 +28,5 @@ html.rx-lock{overflow:hidden}.rx-dlg{margin:auto;width:min(940px,calc(100% - 20p
 .rx-scroll{flex:1;min-height:0;overflow:auto;background:#dce2eb;border-radius:8px;overscroll-behavior:contain}
 .rx-scroll img{display:block;width:auto;max-width:none;height:auto;margin:0 auto;image-rendering:auto}
 
-@media(max-width:850px){.rx .rx-cases{grid-template-columns:repeat(2,minmax(0,1fr))}.rx-pil{grid-template-columns:1fr;justify-items:center}.rx-pil>div{width:100%}}
+@media(max-width:850px){.rx .rx-cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.rx-ind{grid-template-columns:1fr}.rx-view{padding:10px}.rx-tools button,.rx-view>.rx-x{min-height:44px}.rx-tools button{padding:7px 11px;font-size:12px}.rx-stage{margin-inline:-4%}}

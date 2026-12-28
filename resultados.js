@@ -2,16 +2,15 @@
 const app=document.querySelector('.rx-app');if(!app)return;
 // Manifesto. mês: [período, faturamento, pedidos, ads, roas, título, contexto]
 const CASES=[
-{name:'Gestão e sustentabilidade',big:'R$ 98,6 mil',per:'Parceria desde o fim de set/2025',title:'De R$ 14 mil a quase R$ 100 mil mensais: gestão em todas as fases do negócio.',
-sum:'Operação de cliente da Value. Outubro de 2025 foi o primeiro mês completo de gestão, em mais de um ano de acompanhamento. Somente os períodos documentados aparecem.',
-ind:[['+560%','do primeiro mês de gestão ao recorde'],['R$ 98.670,05','melhor mês apresentado'],['+55,1%','no ticket médio, de agosto a dezembro parcial']],
-m:[['2025-10',14954.76,345,null,null,'Início da gestão','Primeiro mês completo de acompanhamento, com R$ 14.954,76 em faturamento.'],
-['2026-08',98670.05,1600,null,null,'Recorde de vendas','R$ 98.670,05 no mês, aproximadamente 560% acima do primeiro mês efetivo de gestão.'],
-['2026-09',95226.04,1458,null,null,'Desafios operacionais','A cliente enfrentou dificuldades de disponibilidade de produtos. Por volta dos dias 22 a 24, o gráfico de visitantes mostra queda acentuada, compatível com o período de pausa informado pela cliente.'],
-['2026-10',71225.91,956,null,null,'Impacto da falta de estoque','Segundo o contexto informado, os produtos ficaram indisponíveis por aproximadamente 15 dias. A queda de visitantes mostra o impacto na atividade da loja; sozinha, não comprova a situação do estoque.'],
-['2026-11',69564.39,839,null,null,'Reestruturação comercial','Estabilização da operação e revisão dos preços de venda em conjunto com a cliente, buscando melhorar a rentabilidade.'],
-['2026-12',28311.98,296,null,null,'Novo posicionamento','Após os reajustes, o ticket médio chegou a R$ 95,65, cerca de 55,1% acima de agosto. O foco é retomar o crescimento com sustentabilidade financeira. O efeito na margem depende da análise dos custos.']],
-extra:'<div class="rx-pil"><div><h4>Value</h4><ul><li>Estratégia comercial</li><li>Gestão de publicidade</li><li>Otimização de anúncios</li><li>Análise de dados</li><li>Precificação estratégica</li></ul></div><span>50/50</span><div><h4>Lojista</h4><ul><li>Estoque</li><li>Produção</li><li>Logística</li><li>Estrutura de custos</li><li>Disponibilidade de produtos</li></ul></div></div><p class="rx-msg">Uma gestão preparada precisa caminhar junto de uma operação preparada.</p><p class="rx-hint">50/50 representa responsabilidade compartilhada, não uma divisão medida dos resultados.</p>'},
+{name:'Crescimento consistente',big:'R$ 283 mil',per:'Abr a set/2026',title:'De R$ 53 mil a R$ 283 mil em faturamento mensal.',
+sum:'Seis meses apresentados, de abril a setembro de 2026, incluindo o mês de entrada do cliente. A operação saiu de R$ 53.166,26 em abril para R$ 283.626,06 em setembro.',
+ind:[['+433,47%','de faturamento de abril a setembro (5,33×)'],['+205,28%','em pedidos, chegando a 3.758 em setembro'],['15,38x','de ROAS em setembro']],
+m:[['2026-04',53166.26,1231,null,null,'Início da parceria','Faturamento de R$ 53.166,26 no mês de entrada da operação.'],
+['2026-05',74031.77,1163,null,null,'Primeira evolução','Crescimento de 39,25% no faturamento em relação a abril.'],
+['2026-06',109702.76,1406,null,null,'Superação dos R$ 100 mil','A operação atingiu R$ 109.702,76, 48,18% acima de maio.'],
+['2026-07',118832.03,1540,7072.16,14.88,'Continuidade do crescimento','Faturamento de R$ 118.832,03 (+8,32%), acompanhado de ROAS de 14,88x.'],
+['2026-08',204753.56,2609,8190.82,16.16,'Aceleração comercial','Crescimento de 72,31% sobre julho, superando R$ 200 mil e alcançando ROAS de 16,16x.'],
+['2026-09',283626.06,3758,11986.12,15.38,'Maior faturamento do período apresentado','R$ 283.626,06 em faturamento (+38,52%), 3.758 pedidos e ROAS de 15,38x.']]},
 {name:'Escala de uma segunda operação',big:'R$ 502 mil',per:'Gestão desde mai/2026',title:'De R$ 11 mil a mais de R$ 500 mil em faturamento mensal.',
 sum:'Conta secundária do mesmo empresário do Case 03. A Value assumiu em maio de 2026; junho foi o primeiro mês completo.',
 ind:[['43,5×','o faturamento de maio, no mês de pico'],['R$ 502.839,79','melhor mês'],['+41%','de novembro a dezembro parcial']],
@@ -69,7 +68,7 @@ function show(){const k=CASES[c],[p,fat,ped,ads,roas,tit,txt]=k.m[i];if(ads==nul
  types.replaceChildren();if(k.m.some(m=>m[3]!=null))['faturamento','ads'].forEach(x=>{const off=x==='ads'&&ads==null,b=btn(x==='ads'?(off?'Ads (sem captura neste mês)':'Ads'):'Faturamento','',()=>{t=x;show()});b.disabled=off;b.setAttribute('aria-pressed',x===t);types.append(b)});
  img.alt=label(c,i,t);if(near){img.src=path(c,p,t);preload()}
  prev.disabled=!i;next.disabled=i===k.m.length-1;count.textContent=`${i+1} de ${k.m.length} · toque na imagem para ampliar`;
- const facts=t==='ads'?`Investimento em Ads: R$ ${br(ads)} · ROAS ${br(roas)}x`:`Faturamento: R$ ${br(fat)} · ${br(ped,0)} pedidos${c===0?` · Ticket médio: R$ ${br(fat/ped)}`:''}`;
+ const facts=t==='ads'?`Investimento em Ads: R$ ${br(ads)} · ROAS ${br(roas)}x`:`Faturamento: R$ ${br(fat)} · ${br(ped,0)} pedidos`;
  const note=(partial(p)?`Dezembro é parcial: ${t==='ads'?'Ads até 24/12':'faturamento até 23/12'}. `:'')+(t==='ads'?'“Vendas” neste painel são as atribuídas aos anúncios pela Shopee, não as vendas totais da loja. ROAS não é margem de lucro.':'Faturamento não é lucro.');
  cap.innerHTML=`<h4>${mes(p)}: ${tit}</h4><p class="rx-facts">${facts}</p><p>${txt}</p><p class="rx-hint">${note}</p>`}
 function swipe(area,fn,ok){let x,y;area.addEventListener('touchstart',e=>{x=e.touches.length===1&&ok()?e.touches[0].clientX:null;y=e.touches[0].clientY},{passive:true});

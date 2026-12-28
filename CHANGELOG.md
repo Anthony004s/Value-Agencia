@@ -33,3 +33,7 @@
 - Seção de resultados refeita com 40 prints originais em assets/resultados/case-01 a case-04.
 - Nova ordem dos cases, linha do tempo, Faturamento/Ads, deslize e visualizador com zoom.
 - Removidos os relatórios compostos case-1.webp a case-4.webp e os gráficos recriados.
+
+## V4.8 — novo Case 01
+- Case 01 substituído por "Crescimento consistente" (abr–set/2026), com 9 capturas originais.
+- Removidos imagens, textos e estilos exclusivos do case anterior.
