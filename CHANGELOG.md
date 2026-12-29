@@ -41,3 +41,10 @@
 ## V4.9 — Central de Resultados Multimarketplace
 - Seletor Shopee Ads / Mercado Livre / TikTok Shop com tema próprio.
 - 4 cases do Mercado Livre (20 capturas); TikTok Shop em estado de espera.
+
+## V4.10 — cases TikTok Shop
+- 3 cases com 13 capturas; Ads apenas na Loja 01. Loja 03 sem Ads até confirmação dos relatórios.
+- Aviso único de transparência ao final da seção.
+
+## V4.11 — Ads do terceiro case TikTok Shop
+- Adicionados 3 relatórios de Ads (set–nov/2026), indicadores e textos da Loja 03.

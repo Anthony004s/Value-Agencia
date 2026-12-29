@@ -52,6 +52,26 @@ m:[['2026-09','Set/26',16143,266,160,13307,'Primeiro período apresentado'],['20
 {name:'Escala acelerada',big:'R$ 104.907',per:'Jul a 22/12/26',title:'De R$ 7 mil a mais de R$ 100 mil em vendas brutas.',sum:'De R$ 7.626 em julho a mais de R$ 100 mil ainda na parcial de dezembro.',
 m:[['2026-07','Jul/26',7626,113,111,7748,'Primeiro período apresentado'],['2026-08','Ago/26',35095,511,505,24020,'Alta nas vendas brutas'],['2026-09','Set/26',41891,606,605,38669,'Nova alta'],['2026-10','Out/26',55148,793,784,42865,'Acima de R$ 55 mil'],['2026-11','Nov/26',64653,984,976,51388,'Acima de R$ 64 mil'],['2026-12-parcial','Dez/26 (até 22/12)',104907,1410,1402,63007,'Acima de R$ 100 mil']]}];
 ML.forEach(k=>{const u=k.m[k.m.length-1],n=v=>v.toLocaleString('pt-BR');k.ind=[['R$ '+n(u[2]),'em vendas brutas no último período'],[n(u[3]),'unidades vendidas'],[n(u[4]),'vendas'],[n(u[5]),'visitas']]});
+// TikTok Shop. período: [arquivo, rótulo, GMV, itens, pedidos, ads, título, contexto]
+// ads: [investimento, receita atribuída, ROI] ou null. GMV em texto quando o painel abrevia.
+// Para incluir Ads depois: preencher o 6º campo e salvar <pasta>/case-0N/<arquivo>-ads.jpeg
+const TIKTOK=[
+{before:true,name:'Escala comercial',big:'R$ 489,6 mil',per:'Set a nov/26',title:'De R$ 317 mil para R$ 489 mil em vendas mensais.',sum:'Uma operação com volume expressivo de vendas, com evolução comercial e ganhos de eficiência nos anúncios. Setembro (borda tracejada) é o cenário de chegada da conta, não o primeiro mês completo de gestão.',
+ind:[['+54,1%','de crescimento no GMV'],['R$ 489,6 mil','de GMV em novembro'],['15.374','pedidos em novembro'],['29,52x','maior ROI nos relatórios de Ads']],
+m:[['2026-09','Set/26','R$ 317.615,85',10985,10442,[9988.92,213217.79,21.35],'Chegada da conta','Cenário da operação na chegada à Value.'],
+['2026-10','Out/26','R$ 403,8 mil',13440,12849,[8326.8,245797.89,29.52],'Evolução comercial','GMV acima de setembro, com o maior ROI do período.'],
+['2026-11','Nov/26','R$ 489,6 mil',16167,15374,[9927.97,270168.41,27.21],'Maior GMV do período','R$ 489,6 mil de GMV e 15.374 pedidos.']]},
+{badge:'Sem Ads',name:'Crescimento sem Ads',big:'R$ 37.487,71',per:'Ago a nov/26',title:'De R$ 1 mil para R$ 37 mil em vendas mensais, sem Ads.',sum:'Crescimento comercial no TikTok Shop sem investimento em anúncios pagos, com evolução expressiva no volume de vendas.',
+ind:[['+3.343,2%','de crescimento no GMV'],['34,4×','o GMV de agosto'],['535','pedidos em novembro'],['Sem Ads','sem investimento em anúncios']],
+m:[['2026-08','Ago/26','R$ 1.088,76',17,14,null,'Primeiro período apresentado','Ponto de partida dos relatórios.'],
+['2026-09','Set/26','R$ 9.687,74',179,158,null,'Alta nas vendas','158 pedidos no mês.'],
+['2026-10','Out/26','R$ 19.285,43',362,311,null,'Nova alta','311 pedidos no mês.'],
+['2026-11','Nov/26','R$ 37.487,71',646,535,null,'Maior GMV do período','535 pedidos sem investimento em Ads.']]},
+{name:'Evolução consistente e eficiência em Ads',big:'R$ 45.863,75',per:'Set a nov/26',title:'GMV mais que dobrou, com ROI chegando a 37,61x.',sum:'Uma operação que apresentou crescimento consecutivo no TikTok Shop, ampliando seu volume de vendas enquanto evoluía na eficiência dos anúncios. Entre setembro e novembro, o GMV mais que dobrou e o ROI registrado pela plataforma passou de 11,51x para 37,61x.',
+ind:[['+113,8%','de crescimento no GMV'],['R$ 45.863,75','de GMV em novembro'],['653','pedidos em novembro'],['37,61x','de ROI em novembro']],
+m:[['2026-09','Set/26','R$ 21.449,78',248,230,[850.20,9788.51,11.51],'Primeiro período apresentado','Nos anúncios, foram 106 pedidos de SKU atribuídos, a um custo de R$ 8,02 por pedido de SKU.'],
+['2026-10','Out/26','R$ 35.306,98',483,460,[790.68,28042.78,35.47],'Alta nas vendas','Nos anúncios, o custo por pedido de SKU caiu para R$ 2,19, com 361 pedidos de SKU atribuídos.'],
+['2026-11','Nov/26','R$ 45.863,75',674,653,[1070.56,40266.33,37.61],'Maior GMV do período','O custo por pedido de SKU chegou a R$ 1,89 (eram R$ 8,02 em setembro), com 565 pedidos de SKU atribuídos aos anúncios.']]}];
 const NOMES=['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const mes=p=>`${NOMES[+p.slice(5)]}/${p.slice(2,4)}`,partial=p=>p==='2026-12';
 const br=(n,d=2)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -64,7 +84,10 @@ const shopee={name:'Shopee Ads',store:'Shopee',icon:'sh',cases:SHOPEE,
 const gross=(name,icon,dir,list)=>({name,store:name,icon,cases:list,per:m=>m[1],has:()=>true,types:{vendas:'Vendas brutas'},
  file:(m,t)=>`assets/resultados/${dir}/case-0${c+1}/${m[0]}-${t}.jpeg`,
  text:m=>[m[6],`Vendas brutas: R$ ${br(m[2],0)} · ${br(m[3],0)} unidades · ${br(m[4],0)} vendas · ${br(m[5],0)} visitas`,m[7]||'',`Período do painel: ${m[1]}. Vendas brutas não são lucro nem vendas atribuídas a publicidade.`]});
-const MARKETS={shopee,mercadoLivre:gross('Mercado Livre','ml','mercado-livre',ML),tiktokShop:gross('TikTok Shop','tt','tiktok-shop',[])};
+const MARKETS={shopee,mercadoLivre:gross('Mercado Livre','ml','mercado-livre',ML),tiktokShop:{name:'TikTok Shop',store:'TikTok Shop',icon:'tt',unit:'Loja',cases:TIKTOK,per:m=>m[1],
+ has:(m,t)=>t!=='ads'||!!m[5],types:{vendas:'Vendas',ads:'Ads'},
+ file:(m,t)=>`assets/resultados/tiktok-shop/case-0${c+1}/${m[0]}-${t}.jpeg`,
+ text:([k,l,gmv,itens,ped,ads,tit,txt],t)=>t==='ads'?[tit,`GMV Max · Investimento: R$ ${br(ads[0])} · Receita bruta atribuída: R$ ${br(ads[1])} · ROI ${br(ads[2])}x`,txt,'A receita atribuída aos anúncios não é uma receita adicional ao GMV. ROI é o exibido pelo painel do TikTok, não lucro líquido.']:[tit,`GMV: ${gmv} · ${br(itens,0)} itens vendidos · ${br(ped,0)} pedidos`,txt,'GMV não é lucro.']}};
 let mk='shopee',M=shopee,CASES=M.cases;
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
 const btn=(html,cls,fn,aria)=>{const b=el('button',cls,html);b.type='button';b.onclick=fn;if(aria)b.setAttribute('aria-label',aria);return b};
@@ -79,17 +102,16 @@ sw.setAttribute('role','group');sw.setAttribute('aria-label','Marketplace');
 const section=app.closest('section'),obs=section.querySelector('.rx-obs'),panels=[cases,head,time,types,stage,nav,cap,extra];
 Object.entries(MARKETS).forEach(([id,x])=>{const b=btn(`<img src="assets/ic-${x.icon}.webp" alt="" width="28" height="28"><span>${x.name}</span>`,'',()=>market(id));b.dataset.id=id;sw.append(b)});
 app.append(sw,...panels,empty);
-const label=(n,j,t)=>`${M.store}, Case 0${n+1}, ${M.per(CASES[n].m[j])}, painel de ${M.types[t].toLowerCase()}`;
+const label=(n,j,t)=>`${M.store}, ${M.unit||'Case'} 0${n+1}, ${M.per(CASES[n].m[j])}, painel de ${(t==='ads'?'Ads':M.types[t].toLowerCase())}`;
 function market(id){mk=id;M=MARKETS[id];CASES=M.cases;c=i=0;section.dataset.mk=d.dataset.mk=id;
  [...sw.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
  img.removeAttribute('src');img.alt='';
  const none=!CASES.length;panels.forEach(e=>e.hidden=none);empty.hidden=!none;obs.hidden=none;
- obs.textContent=`Resultados reais extraídos dos painéis ${id==='mercadoLivre'?'do':'da'} ${M.store}. O desempenho de cada operação depende de fatores estratégicos, comerciais e operacionais. Resultados anteriores não representam garantia de resultados futuros.`;
- cases.replaceChildren(...CASES.map((k,n)=>btn(`<span>Case 0${n+1} · ${k.name}</span><b>${k.big}</b><small>${k.per}</small>`,'rx-case',()=>pick(n))));
+ cases.replaceChildren(...CASES.map((k,n)=>btn(`<span>${M.unit||'Case'} 0${n+1} · ${k.name}</span><b>${k.big}</b><small>${k.per}</small>`,'rx-case',()=>pick(n))));
  if(!none)pick(0)}
 function pick(n){c=n;i=0;const k=CASES[c];t=Object.keys(M.types)[0];
  [...cases.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===c));
- head.innerHTML=`<h3>${k.title}</h3><p>${k.sum}</p><div class="rx-ind">${k.ind.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`;
+ head.innerHTML=`${k.badge?`<span class="rx-badge">${k.badge}</span>`:''}<h3>${k.title}</h3><p>${k.sum}</p><div class="rx-ind">${k.ind.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`;
  time.replaceChildren(...k.m.map((m,j)=>btn(M.per(m),k.before&&j===0?'before':'',()=>go(j))));
  extra.innerHTML=k.extra||'';show()}
 function go(n){if(n<0||n>=CASES[c].m.length)return;i=n;show()}
@@ -97,7 +119,7 @@ const kinds=m=>Object.keys(M.types).filter(x=>M.has(m,x));
 function preload(){if(!near)return;[i-1,i+1].forEach(j=>{const m=CASES[c].m[j];if(m)new Image().src=M.file(m,M.has(m,t)?t:kinds(m)[0])})}
 function show(){const k=CASES[c];if(!k)return;const m=k.m[i];if(!M.has(m,t))t=kinds(m)[0];
  [...time.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- types.replaceChildren();if(k.m.some(x=>x[3]!=null&&mk==='shopee'))Object.entries(M.types).forEach(([x,name])=>{const off=!M.has(m,x),b=btn(off?name+' (sem captura neste mês)':name,'',()=>{t=x;show()});b.disabled=off;b.setAttribute('aria-pressed',x===t);types.append(b)});
+ types.replaceChildren();if(M.types.ads&&k.m.some(x=>M.has(x,'ads')))Object.entries(M.types).forEach(([x,name])=>{const off=!M.has(m,x),b=btn(off?name+' (sem captura neste mês)':name,'',()=>{t=x;show()});b.disabled=off;b.setAttribute('aria-pressed',x===t);types.append(b)});
  img.alt=label(c,i,t);if(near){img.src=M.file(m,t);preload()}
  prev.disabled=!i;next.disabled=i===k.m.length-1;count.textContent=`${i+1} de ${k.m.length} · toque na imagem para ampliar`;
  const [tit,facts,txt,note]=M.text(m,t);

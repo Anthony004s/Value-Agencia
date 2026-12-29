@@ -34,7 +34,7 @@ html.rx-lock{overflow:hidden}.rx-dlg{margin:auto;width:min(940px,calc(100% - 20p
 /* Temas: variáveis restritas à central de resultados */
 .rx,.rx-dlg{--rx-bg:#061f46;--rx-card:#0c3065;--rx-acc:#ee4d2d;--rx-on:#fff;--rx-alt:#ff8a70;--rx-hi:#fff;--o:var(--rx-acc)}
 .rx[data-mk=mercadoLivre],.rx-dlg[data-mk=mercadoLivre]{--rx-bg:#243773;--rx-card:#1a2a5c;--rx-acc:#ffe600;--rx-on:#243773;--rx-alt:#3483fa;--rx-hi:#ffe600}
-.rx[data-mk=tiktokShop],.rx-dlg[data-mk=tiktokShop]{--rx-bg:#121212;--rx-card:#1f1f22;--rx-acc:#fe2c55;--rx-on:#fff;--rx-alt:#25f4ee;--rx-hi:#25f4ee}
+.rx[data-mk=tiktokShop],.rx-dlg[data-mk=tiktokShop]{--rx-bg:#121212;--rx-card:#1c1c1e;--rx-acc:#fe2c55;--rx-on:#fff;--rx-alt:#25f4ee;--rx-hi:#25f4ee}
 .rx,.rx-dlg{background:var(--rx-bg);transition:background-color .4s}.rx button,.rx .btn{transition:background-color .4s,border-color .4s,color .4s}
 .rx .rx-case{background:var(--rx-card)}.rx .rx-case[aria-pressed=true]{border-color:var(--o)}.rx .rx-ind b{color:var(--rx-hi)}
 .rx-stage{border:3px solid var(--rx-alt)}
@@ -47,3 +47,6 @@ html.rx-lock{overflow:hidden}.rx-dlg{margin:auto;width:min(940px,calc(100% - 20p
 .rx[data-mk=mercadoLivre] .rx-ind{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:850px){.rx[data-mk=mercadoLivre] .rx-ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.rx .rx-mk button{flex-direction:column;gap:4px;font-size:12px;border-radius:14px}}
+.rx[data-mk=tiktokShop] .rx-ind{grid-template-columns:repeat(4,minmax(0,1fr))}.rx[data-mk=tiktokShop] .rx-shot img{width:auto;max-width:100%}
+.rx-badge{display:inline-block;border:1px solid var(--rx-alt);color:var(--rx-alt);box-shadow:3px 3px 0 var(--rx-acc);border-radius:40px;padding:5px 16px;font-weight:800;font-size:13px;margin-bottom:10px}
+@media(max-width:850px){.rx[data-mk=tiktokShop] .rx-ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
